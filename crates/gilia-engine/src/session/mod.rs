@@ -83,8 +83,8 @@ pub struct VideoOutput {
 
 #[derive(Clone)]
 pub struct SubOutput {
-    pub renderer: Arc<Mutex<Option<libass::Renderer>>>,
-    pub track: Arc<Mutex<Option<libass::Track>>>,
+    pub renderer: Arc<Mutex<Option<libass_next::Renderer>>>,
+    pub track: Arc<Mutex<Option<libass_next::Track>>>,
 }
 
 pub type ExternalCallback = Arc<dyn Fn(ExternalEvent) + Send + Sync>;

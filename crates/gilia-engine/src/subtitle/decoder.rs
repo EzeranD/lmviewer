@@ -9,7 +9,7 @@ use ffmpeg_next::{
     codec::{Context, Id},
     decoder::Subtitle,
 };
-use libass::{Change, Layer};
+use libass_next::{Change, Layer, Library, Track};
 use tracing::warn;
 
 use crate::{
@@ -21,8 +21,8 @@ use crate::{
 pub struct SubtitleDecoder {
     decoder: Subtitle,
     packet_tx: Receiver<TrackedPacket>,
-    track: Arc<Mutex<Option<libass::Track>>>,
-    lib: libass::Library,
+    track: Arc<Mutex<Option<Track>>>,
+    lib: Library,
     effect_rx: Receiver<DecoderEffect>,
     event_tx: Sender<PlayerEvent>,
     clock: Arc<Clock>,
@@ -40,8 +40,8 @@ impl SubtitleDecoder {
     pub fn new(
         context: Context,
         packet_tx: Receiver<TrackedPacket>,
-        track: Arc<Mutex<Option<libass::Track>>>,
-        lib: libass::Library,
+        track: Arc<Mutex<Option<Track>>>,
+        lib: Library,
         time_base: Rational,
         effect_rx: Receiver<DecoderEffect>,
         event_tx: Sender<PlayerEvent>,
@@ -99,6 +99,8 @@ impl SubtitleDecoder {
                 }
                 Id::SUBRIP | Id::WEBVTT | Id::MOV_TEXT | Id::TEXT => {
                     self.decoder.decode(&packet.packet, &mut sub_out).unwrap();
+                    let subtitle_pts = sub_out.pts().map(|ts| ts.rescale((1, 1_000_000), (1, 1000)));
+
                     for rect in sub_out.rects() {
                         match rect {
                             ffmpeg_next::subtitle::Rect::None(_) => {
@@ -116,7 +118,7 @@ impl SubtitleDecoder {
                                         SyncMode::Target(target) => target,
                                         SyncMode::FollowClock => self.clock.get_ms(),
                                     };
-                                    if let Some(pts_val) = sub_out.pts()
+                                    if let Some(pts_val) = subtitle_pts
                                         && pts_val + duration < target
                                     {
                                         continue;
@@ -124,7 +126,7 @@ impl SubtitleDecoder {
                                     if let Some(track) = &mut *self.track.lock().unwrap() {
                                         track.process_chunk(
                                             ass.get().as_bytes(),
-                                            sub_out.pts().unwrap_or(0),
+                                            subtitle_pts.unwrap_or(0),
                                             duration,
                                         );
                                     }

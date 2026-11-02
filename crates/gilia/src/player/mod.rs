@@ -8,8 +8,6 @@ use gilia_engine::{
     ActiveTracks, ControlEvent, ExternalEvent, PlaybackMode, PlayerMeta, Session, SessionConfig,
     SessionError, TrackKind,
 };
-#[cfg(feature = "iced")]
-use gilia_iced::widget::PlayerWidget;
 
 use crate::player::seek::Seek;
 
@@ -32,11 +30,6 @@ impl Player {
             seek: Seek::default(),
             metadata: None,
         }
-    }
-
-    #[cfg(feature = "iced")]
-    pub fn view(&self) -> PlayerWidget<'_> {
-        PlayerWidget::new(&self.session)
     }
 
     pub fn metadata(&self) -> Option<&PlayerMeta> {

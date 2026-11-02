@@ -59,7 +59,6 @@
           inherit src;
           pname = "gilia";
           version = (lib.importTOML ./Cargo.toml).workspace.package.version;
-          cargoExtraArgs = "--features bin";
           strictDeps = true;
 
           nativeBuildInputs = [

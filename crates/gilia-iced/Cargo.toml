@@ -1,6 +1,6 @@
 [package]
 name = "gilia-iced"
-version = "0.1.0"
+version.workspace = true
 edition.workspace = true
 license.workspace = true
 repository.workspace = true
@@ -13,4 +13,4 @@ ffmpeg-next.workspace = true
 gilia-engine.workspace = true
 iced.workspace = true
 iced_wgpu = "0.15.0-dev"
-libass.workspace = true
+libass-next.workspace = true

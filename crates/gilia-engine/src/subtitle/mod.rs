@@ -11,7 +11,7 @@ use std::{
 };
 
 use ffmpeg_next::{Stream, codec::Context, format::context::Input, media::Type};
-use libass::{OverrideBits, Renderer, Style, Track};
+use libass_next::{DefaultFontProvider, Library, OverrideBits, Renderer, Style, Track};
 
 use crate::{
     channel::{self, Sender},
@@ -31,7 +31,7 @@ pub fn spawn_sub_stream(
     shared_renderer: Arc<Mutex<Option<Renderer>>>,
 ) -> (JoinHandle<()>, Sender<DecoderEffect>, Sender<TrackedPacket>) {
     let sub_context = Context::from_parameters(sub_stream.parameters()).unwrap();
-    let mut lib = libass::Library::new().unwrap();
+    let mut lib = Library::new().unwrap();
     for stream in ictx.streams() {
         if stream.parameters().medium() == Type::Attachment {
             let metadata = stream.metadata();
@@ -56,13 +56,13 @@ pub fn spawn_sub_stream(
             }
         }
     }
-    let mut renderer = libass::Renderer::new(&mut lib).unwrap();
+    let mut renderer = Renderer::new(&mut lib).unwrap();
     renderer.set_margins(0, 0, 0, 0);
     renderer.use_margins(false);
     renderer.set_fonts(
         None,
         "sans-serif",
-        libass::DefaultFontProvider::Autodetect,
+        DefaultFontProvider::Autodetect,
         None,
         true,
     );

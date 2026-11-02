@@ -14,7 +14,7 @@ use iced::{
     },
     widget::shader,
 };
-use libass::Change;
+use libass_next::Change;
 
 use crate::video::upload_plane;
 

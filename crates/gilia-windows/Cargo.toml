@@ -1,5 +1,6 @@
 [package]
 name = "gilia-windows"
+description = "Windows audio, COM, and synchronization utilities"
 version.workspace = true
 edition.workspace = true
 license.workspace = true

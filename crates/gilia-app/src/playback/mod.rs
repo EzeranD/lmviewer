@@ -168,7 +168,7 @@ impl Playback {
             LoadState::Unopened => iced::widget::space().boxed(),
             LoadState::Opening => text("Opening…").boxed(),
             LoadState::Ready => {
-                let video = self.player.view();
+                let video = gilia_iced::widget::PlayerWidget::new(self.player.session());
                 let notification = text_overlay(self.notification.as_ref());
                 let controls = self.controls.view(&self.player, self.volume, fullscreen);
 

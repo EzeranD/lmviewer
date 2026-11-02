@@ -1221,10 +1221,17 @@ dependencies = [
 
 [[package]]
 name = "gilia"
-version = "0.1.0"
+version = "0.0.1"
+dependencies = [
+ "gilia-engine",
+]
+
+[[package]]
+name = "gilia-app"
+version = "0.0.1"
 dependencies = [
  "clap",
- "gilia-engine",
+ "gilia",
  "gilia-iced",
  "iced",
  "keepawake",
@@ -1237,7 +1244,7 @@ dependencies = [
 
 [[package]]
 name = "gilia-engine"
-version = "0.1.0"
+version = "0.0.1"
 dependencies = [
  "arc-swap",
  "ash",
@@ -1246,7 +1253,7 @@ dependencies = [
  "crossbeam-utils",
  "ffmpeg-next",
  "gilia-windows",
- "libass",
+ "libass-next",
  "libspa-sys",
  "nix",
  "pipewire",
@@ -1257,7 +1264,7 @@ dependencies = [
 
 [[package]]
 name = "gilia-iced"
-version = "0.1.0"
+version = "0.0.1"
 dependencies = [
  "ash",
  "bytemuck",
@@ -1265,12 +1272,12 @@ dependencies = [
  "gilia-engine",
  "iced",
  "iced_wgpu",
- "libass",
+ "libass-next",
 ]
 
 [[package]]
 name = "gilia-windows"
-version = "0.1.0"
+version = "0.0.1"
 dependencies = [
  "snafu",
  "tracing",
@@ -1761,18 +1768,20 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "20870f649af7073d53e38067b2a84312175d56ea15217e1b15bc83506ec50afb"
 
 [[package]]
-name = "libass"
-version = "0.2.0"
-source = "git+https://github.com/EzeranD/libass-rs#3dfdc55bff35b51f72ae1c4eee53cc6baf26649c"
+name = "libass-next"
+version = "0.3.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "3e16879c52813d6507dbbd08d0103c0fde981a42a484e453bb8338a2365aac8d"
 dependencies = [
  "bitflags",
- "libass-sys",
+ "libass-sys-next",
 ]
 
 [[package]]
-name = "libass-sys"
-version = "0.1.2"
-source = "git+https://github.com/EzeranD/libass-rs#3dfdc55bff35b51f72ae1c4eee53cc6baf26649c"
+name = "libass-sys-next"
+version = "0.2.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "2ed834cd107e1bf3c2e1052a414c90243349c02b88d2e89a8d9df33d8c004742"
 dependencies = [
  "bindgen",
  "pkg-config",
@@ -3287,7 +3296,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "32497e9a4c7b38532efcdebeef879707aa9f794296a4f0244f6f69e9bc8574bd"
 dependencies = [
  "fastrand",
- "getrandom 0.3.4",
+ "getrandom 0.4.3",
  "once_cell",
  "rustix",
  "windows-sys",

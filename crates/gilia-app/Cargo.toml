@@ -1,0 +1,27 @@
+[package]
+name = "gilia-app"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+
+[[bin]]
+name = "gilia"
+path = "src/main.rs"
+
+[dependencies]
+clap = { version = "4.6.1", features = ["derive"] }
+gilia.workspace = true
+gilia-iced.workspace = true
+iced.workspace = true
+keepawake = "0.6.1"
+rfd = "0.17.2"
+time = { version = "0.3.47", features = ["macros"] }
+tokio = { version = "1.52.3", features = ["sync", "time"] }
+tracing.workspace = true
+tracing-subscriber = { version = "0.3.23", features = [
+  "env-filter",
+  "local-time",
+  "time",
+] }
